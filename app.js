@@ -319,3 +319,42 @@ requestAnimationFrame(() => {
   markRail();
   toSlide(fan, 3, false); spread();
 });
+
+/* ---------- hero effects: gold sparks, cursor glow, parallax ---------- */
+(() => {
+  const hero = $(".hero"), cv = $("#sparks"), g = cv.getContext("2d");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W = 0, H = 0, live = true;
+  const size = () => { const d = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); };
+  size(); addEventListener("resize", size);
+  const dots = Array.from({ length: wide.matches ? 70 : 34 }, () => ({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 2, v: 0.00025 + Math.random() * 0.0006, s: Math.random() * 6.28, w: 0.4 + Math.random() }));
+  /* one soft gold dot, drawn once and stamped (much cheaper than shadowBlur) */
+  const sprite = document.createElement("canvas");
+  sprite.width = sprite.height = 32;
+  const sg = sprite.getContext("2d"), grad = sg.createRadialGradient(16, 16, 0, 16, 16, 16);
+  grad.addColorStop(0, "rgba(255,246,214,1)"); grad.addColorStop(0.25, "rgba(255,214,120,.85)"); grad.addColorStop(1, "rgba(255,180,60,0)");
+  sg.fillStyle = grad; sg.fillRect(0, 0, 32, 32);
+  function draw(t) {
+    g.globalAlpha = 1;
+    g.clearRect(0, 0, W, H);
+    for (const p of dots) {
+      p.y -= p.v; if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); }
+      const x = (p.x + Math.sin(t / 2400 + p.s) * 0.012) * W, y = p.y * H;
+      const a = 0.35 + 0.45 * Math.sin(t / 600 * p.w + p.s);
+      const d = p.r * 5;
+      g.globalAlpha = Math.max(0, a);
+      g.drawImage(sprite, x - d / 2, y - d / 2, d, d);
+    }
+    if (live) requestAnimationFrame(draw);
+  }
+  if (!calm) {
+    new IntersectionObserver(([e]) => { const was = live; live = e.isIntersecting; if (live && !was) requestAnimationFrame(draw); }).observe(hero);
+    requestAnimationFrame(draw);
+    hero.addEventListener("pointermove", (e) => { const r = hero.getBoundingClientRect(); hero.style.setProperty("--mx", e.clientX - r.left + "px"); hero.style.setProperty("--my", e.clientY - r.top + "px"); });
+  }
+  const head = $("header"), vid = $(".film video");
+  addEventListener("scroll", () => {
+    head.classList.toggle("scrolled", scrollY > 40);
+    if (!calm && wide.matches && scrollY < innerHeight) vid.style.translate = `0 ${scrollY * 0.25}px`;
+  }, { passive: true });
+})();

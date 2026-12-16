@@ -429,3 +429,48 @@ h2 em,h1 em{font-style:italic;background:none;-webkit-background-clip:initial;ba
   .card h3{font-size:34px}
   .card>img{top:100px}
 }
+
+/* ═══════════ hero effects ═══════════ */
+/* slow cinematic zoom on the film */
+.film video{animation:kenburns 22s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.09) translate(-1%,-1%)}}
+
+/* headline: words rise in one by one as the curtain lifts */
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(40px) rotate(2deg);filter:blur(8px);animation:wordUp .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hero h1 .w:nth-child(1){animation-delay:2.2s}.hero h1 .w:nth-child(2){animation-delay:2.32s}
+.hero h1 .w:nth-child(4){animation-delay:2.44s}.hero h1 .w:nth-child(5){animation-delay:2.56s}
+@keyframes wordUp{to{opacity:1;transform:none;filter:none}}
+/* gold zari shimmer running across "Story." */
+.hero h1 .shine{background:linear-gradient(100deg,#fff 20%,#ffd77a 40%,#fff8e0 50%,#f4b51e 60%,#fff 80%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wordUp .9s 2.56s cubic-bezier(.2,.7,.2,1) forwards,zari 4.5s 3.4s linear infinite}
+@keyframes zari{to{background-position:-250% 0}}
+.herotext .tag,.herotext p,.herotext .row{opacity:0;animation:fade .9s cubic-bezier(.2,.7,.2,1) forwards}
+.herotext .tag{animation-delay:2s}.herotext p{animation-delay:2.75s}.herotext .row{animation-delay:2.9s}
+
+/* light sweep across gold buttons */
+.btn.gold{position:relative;overflow:hidden}
+.btn.gold:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%);transform:translateX(-120%);animation:sweep 3.8s 3.6s ease-in-out infinite}
+@keyframes sweep{30%,100%{transform:translateX(120%)}}
+
+/* floating gold sparks + cursor glow */
+#sparks{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.glow{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(420px circle at var(--mx,70%) var(--my,40%),rgba(255,200,90,.16),transparent 60%);transition:opacity .4s}
+
+/* scroll cue */
+.cue{display:none}
+
+/* header tightens once you scroll */
+.pill{transition:padding .3s,box-shadow .3s,background .3s}
+header.scrolled .pill{box-shadow:0 12px 34px rgba(40,0,15,.4)}
+
+/* caption: soft, never under the chat button */
+#caption{font-family:var(--serif);font-weight:400;letter-spacing:0}
+
+@media (min-width:900px){
+  #caption{bottom:170px;font-size:34px;max-width:440px}
+  .herotext{z-index:4}
+  .cue{display:block;position:absolute;z-index:4;left:50%;bottom:36px;translate:-50% 0;width:26px;height:42px;border:2px solid rgba(255,248,236,.7);border-radius:20px;opacity:0;animation:fade .8s 3.4s forwards}
+  .cue span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold2);animation:cue 1.8s infinite}
+  @keyframes cue{60%{transform:translateY(14px);opacity:0}61%{transform:none;opacity:0}100%{opacity:1}}
+  header.scrolled .pill{padding-top:6px;padding-bottom:6px}
+}
+@media (prefers-reduced-motion:reduce){.hero h1 .w,.herotext .tag,.herotext p,.herotext .row{opacity:1;transform:none;filter:none}}
