@@ -443,7 +443,8 @@ h2 em,h1 em{font-style:italic;background:none;-webkit-background-clip:initial;ba
 /* gold zari shimmer running across "Story." */
 .hero h1 .shine{background:linear-gradient(100deg,#fff 20%,#ffd77a 40%,#fff8e0 50%,#f4b51e 60%,#fff 80%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wordUp .9s 2.56s cubic-bezier(.2,.7,.2,1) forwards,zari 4.5s 3.4s linear infinite}
 @keyframes zari{to{background-position:-250% 0}}
-.herotext .tag,.herotext p,.herotext .row{opacity:0;animation:fade .9s cubic-bezier(.2,.7,.2,1) forwards}
+.herotext .tag,.herotext p,.herotext .row{opacity:0;animation:fadeIn .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .herotext .tag{animation-delay:2s}.herotext p{animation-delay:2.75s}.herotext .row{animation-delay:2.9s}
 
 /* light sweep across gold buttons */
@@ -468,7 +469,7 @@ header.scrolled .pill{box-shadow:0 12px 34px rgba(40,0,15,.4)}
 @media (min-width:900px){
   #caption{bottom:170px;font-size:34px;max-width:440px}
   .herotext{z-index:4}
-  .cue{display:block;position:absolute;z-index:4;left:50%;bottom:36px;translate:-50% 0;width:26px;height:42px;border:2px solid rgba(255,248,236,.7);border-radius:20px;opacity:0;animation:fade .8s 3.4s forwards}
+  .cue{display:block;position:absolute;z-index:4;left:50%;bottom:36px;translate:-50% 0;width:26px;height:42px;border:2px solid rgba(255,248,236,.7);border-radius:20px;opacity:0;animation:fadeIn .8s 3.4s forwards}
   .cue span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold2);animation:cue 1.8s infinite}
   @keyframes cue{60%{transform:translateY(14px);opacity:0}61%{transform:none;opacity:0}100%{opacity:1}}
   header.scrolled .pill{padding-top:6px;padding-bottom:6px}
