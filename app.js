@@ -28,12 +28,14 @@ function sheet(html) {
   $("#sheet").hidden = $("#shade").hidden = false;
 }
 const closeSheet = () => { $("#sheet").hidden = $("#shade").hidden = true; };
+addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#sheet").hidden) closeSheet(); });
 $("#shade").onclick = closeSheet;
 function openBag() {
   if (!bag.length) return sheet("<h3>Your bag is empty</h3><p class='sub'>Tap ＋ on any silk to add it.</p>");
   const total = bag.reduce((s, x) => s + x.price, 0);
   const id = newOrderId();
-  const text = `Hi HAVINS VASTRIKA, I'd like to order (Order ID ${id}):\n` + bag.map((x) => `${x.name} ${inr(x.price)}`).join("\n") + `\nTotal ${inr(total)}`;
+  const me = currentUser();
+  const text = `Hi HAVINS VASTRIKA, ${me ? `this is ${me.name}${me.phone ? " (" + me.phone + ")" : ""}. ` : ""}I'd like to order (Order ID ${id}):\n` + bag.map((x) => `${x.name} ${inr(x.price)}`).join("\n") + `\nTotal ${inr(total)}`;
   sheet("<h3>Your bag</h3>" + bag.map((x, i) => `<div class="line"><span>${x.name}</span><span>${inr(x.price)} <button data-del="${i}">✕</button></span></div>`).join("") +
     `<div class="line"><b>Total</b><b>${inr(total)}</b></div><p class="sub">Your order ID is <b>${id}</b>. Keep it to track your order.</p><a class="btn" id="placeorder" target="_blank" rel="noreferrer" href="https://wa.me/919317142434?text=${encodeURIComponent(text)}">Order on WhatsApp</a>`);
   $("#placeorder").onclick = () => {
@@ -84,7 +86,8 @@ $("#arches").innerHTML = ["p3", "p4", "p11", "p15", "p39", "p5"].map((p, i) =>
 
 /* ---------- try the look ---------- */
 const models = $("#models");
-models.innerHTML = LOOKS.map((n, i) => `<div class="model" data-i="${i}"><img src="${img("model" + i)}" alt="${n}"><i class="hot" style="top:30%;left:46%"></i><i class="hot" style="top:56%;left:38%"></i><i class="hot" style="top:74%;left:56%"></i></div>`).join("");
+const TONES = ["#2f4fb8", "#c2185b", "#0f7c80", "#6a2c91", "#c9a86a", "#e0661b"];
+models.innerHTML = LOOKS.map((n, i) => `<div class="model" data-i="${i}" style="--tone:${TONES[i]}"><img src="${img("model" + i)}" alt="${n}"><i class="hot" style="top:30%;left:52%"></i><i class="hot" style="top:56%;left:42%"></i><i class="hot" style="top:76%;left:56%"></i></div>`).join("");
 $("#dots").innerHTML = LOOKS.map(() => "<i></i>").join("");
 const PIECES = ["Saree", "Blouse", "Lehenga", "Border", "Drape"];
 let look = -1;
@@ -107,7 +110,7 @@ onScroll(models, () => showLook());
 models.onclick = (e) => { const m = e.target.closest(".model"); if (!m) return; if (wide.matches) showLook(+m.dataset.i); else toSlide(models, +m.dataset.i); };
 
 /* ---------- pick a silk ---------- */
-const CARDS = [["MAGENTA", "SHOT SILK", "linear-gradient(160deg,#4a1a5e,#1c0a26)", 1, 29800], ["PALACE", "CHECK", "linear-gradient(160deg,#6e1022,#24060c)", 0, 19900], ["BENGAL", "GARDEN", "linear-gradient(160deg,#7a5418,#2a1a06)", 4, 24600], ["KANCHI", "RANI", "linear-gradient(160deg,#6b1036,#240612)", 3, 32400], ["BENARES", "GOLD", "linear-gradient(160deg,#6e5626,#241a08)", 5, 41800], ["KOORAI", "CHECK", "linear-gradient(160deg,#0f4a35,#041a12)", 2, 18600], ["MONSOON", "TEAL", "linear-gradient(160deg,#0f4552,#04171c)", 2, 27500], ["SUNSET", "ZARI", "linear-gradient(160deg,#7a3412,#2a0f04)", 5, 30900]];
+const CARDS = [["MAGENTA", "SHOT SILK", "linear-gradient(165deg,#fbeef5,#f1d3e3)", 1, 29800], ["PALACE", "CHECK", "linear-gradient(165deg,#eef1fb,#d6dcf3)", 0, 19900], ["BENGAL", "GARDEN", "linear-gradient(165deg,#fbf6ea,#efe2c3)", 4, 24600], ["KANCHI", "RANI", "linear-gradient(165deg,#f4eef9,#e0d2ee)", 3, 32400], ["BENARES", "GOLD", "linear-gradient(165deg,#fdf1e6,#f5d9c0)", 5, 41800], ["KOORAI", "CHECK", "linear-gradient(165deg,#ebf6f5,#cfe8e6)", 2, 18600], ["MONSOON", "TEAL", "linear-gradient(165deg,#ecf5f6,#d1e6ea)", 2, 27500], ["SUNSET", "ZARI", "linear-gradient(165deg,#fbefe9,#f3d6c8)", 5, 30900]];
 const cards = $("#cards");
 cards.innerHTML = CARDS.map(([a, b, bg, m, price], i) => `<article class="card" style="background:${bg}"><h3>${a}<br>${b}</h3><img loading="lazy" src="${img("model" + m)}" alt="${a} ${b}"><span>${inr(price)}</span><button class="heart" aria-label="Like">♡</button><button data-card="${i}" aria-label="Add">＋</button></article>`).join("");
 const tilt = () => {
@@ -417,3 +420,102 @@ showOrders();
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.remove("pre"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px" });
   $$(".pad>h2").forEach((h) => { if (h.getBoundingClientRect().top > innerHeight) { h.classList.add("pre"); io.observe(h); } });
 })();
+
+/* ---------- accounts: sign up, sign in, sign out ----------
+   The site is static (orders go through WhatsApp), so accounts live in this browser only.
+   Passwords are never stored: only a salted SHA-256 hash. Swap these functions for a real
+   auth service (Firebase, Supabase, Auth0) when the shop gets a backend. */
+const USERS_KEY = "hv-users", SESSION_KEY = "hv-session";
+const users = () => { try { return JSON.parse(localStorage.getItem(USERS_KEY)) || {}; } catch { return {}; } };
+function currentUser() { const e = localStorage.getItem(SESSION_KEY); return e ? users()[e] || null : null; }
+async function hashPw(pw, salt) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(salt + ":" + pw));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+const eye = `<button type="button" class="eye" aria-label="Show password">Show</button>`;
+function field(name, label, type = "text", extra = "") {
+  return `<label class="fld"><span>${label}</span><div class="inp"><input name="${name}" type="${type}" ${extra}>${type === "password" ? eye : ""}</div><em class="err" data-err="${name}"></em></label>`;
+}
+function wireForm(form) {
+  $$(".eye", form).forEach((b) => (b.onclick = () => { const i = b.previousElementSibling; const show = i.type === "password"; i.type = show ? "text" : "password"; b.textContent = show ? "Hide" : "Show"; }));
+  $$("[data-go]", form).forEach((a) => (a.onclick = (e) => { e.preventDefault(); a.dataset.go === "up" ? signUpForm() : signInForm(); }));
+  setTimeout(() => $("input", form)?.focus(), 50);
+}
+const setErr = (form, errs) => { $$(".err", form).forEach((e) => (e.textContent = errs[e.dataset.err] || "")); $$(".fld", form).forEach((f) => f.classList.toggle("bad", !!errs[$("input", f).name])); };
+
+function signInForm(note = "") {
+  sheet(`<form class="authform" novalidate>
+    <span class="eyebrow">WELCOME BACK</span><h3>Sign in</h3>
+    <p class="sub">Sign in to see your orders and check out faster on WhatsApp.</p>${note}
+    ${field("email", "Email", "email", 'autocomplete="email" required')}
+    ${field("pw", "Password", "password", 'autocomplete="current-password" required')}
+    <em class="err form" data-err="form"></em>
+    <button class="btn" type="submit">Sign in</button>
+    <p class="swap">New to HAVINS VASTRIKA? <a href="#" data-go="up">Create an account</a></p>
+    <p class="fine">Your account is saved in this browser on this device.</p></form>`);
+  const f = $(".authform");
+  wireForm(f);
+  f.onsubmit = async (e) => {
+    e.preventDefault();
+    const email = f.email.value.trim().toLowerCase(), pw = f.pw.value, errs = {};
+    if (!email) errs.email = "Enter your email"; if (!pw) errs.pw = "Enter your password";
+    if (!errs.email && !errs.pw) {
+      const u = users()[email];
+      if (!u || u.hash !== (await hashPw(pw, u.salt))) errs.form = "Email or password is incorrect.";
+      else { localStorage.setItem(SESSION_KEY, email); closeSheet(); renderAcct(); toast(`Welcome back, ${u.name.split(" ")[0]}`); return; }
+    }
+    setErr(f, errs);
+  };
+}
+function signUpForm() {
+  sheet(`<form class="authform" novalidate>
+    <span class="eyebrow">JOIN HAVINS VASTRIKA</span><h3>Create account</h3>
+    <p class="sub">Save your details, keep your orders in one place and hear about new weaves first.</p>
+    ${field("name", "Full name", "text", 'autocomplete="name" required')}
+    ${field("email", "Email", "email", 'autocomplete="email" required')}
+    ${field("phone", "Mobile (WhatsApp)", "tel", 'autocomplete="tel" inputmode="numeric" placeholder="10-digit number"')}
+    ${field("pw", "Password", "password", 'autocomplete="new-password" placeholder="At least 8 characters" required')}
+    ${field("pw2", "Confirm password", "password", 'autocomplete="new-password" required')}
+    <button class="btn" type="submit">Create account</button>
+    <p class="swap">Already have an account? <a href="#" data-go="in">Sign in</a></p>
+    <p class="fine">Your account is saved in this browser on this device. We never store your password, only a scrambled hash of it.</p></form>`);
+  const f = $(".authform");
+  wireForm(f);
+  f.onsubmit = async (e) => {
+    e.preventDefault();
+    const v = { name: f.elements["name"].value.trim(), email: f.email.value.trim().toLowerCase(), phone: f.phone.value.replace(/\D/g, ""), pw: f.pw.value, pw2: f.pw2.value }, errs = {};
+    if (v.name.length < 2) errs.name = "Enter your name";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) errs.email = "Enter a valid email";
+    else if (users()[v.email]) errs.email = "An account with this email already exists";
+    if (v.phone && !/^(91)?[6-9]\d{9}$/.test(v.phone)) errs.phone = "Enter a 10-digit Indian mobile number";
+    if (v.pw.length < 8) errs.pw = "Use at least 8 characters";
+    if (v.pw2 !== v.pw) errs.pw2 = "Passwords don't match";
+    setErr(f, errs);
+    if (Object.keys(errs).length) return;
+    const salt = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, "0")).join("");
+    const all = users();
+    all[v.email] = { name: v.name, email: v.email, phone: v.phone.slice(-10), salt, hash: await hashPw(v.pw, salt), since: Date.now() };
+    localStorage.setItem(USERS_KEY, JSON.stringify(all));
+    localStorage.setItem(SESSION_KEY, v.email);
+    closeSheet(); renderAcct(); toast(`Welcome, ${v.name.split(" ")[0]}`);
+  };
+}
+function accountSheet() {
+  const u = currentUser(), orders = loadOrders();
+  sheet(`<div class="acctview">
+    <div class="who"><b class="av">${initials(u.name)}</b><div><h3>${esc(u.name)}</h3><p class="sub">${esc(u.email)}${u.phone ? " · +91 " + u.phone : ""}</p></div></div>
+    <h4>Your orders</h4>
+    ${orders.length ? orders.map((o) => `<button class="orow" data-track="${o.id}"><span><b>${o.id}</b><small>${fmt(o.ts)} · ${o.items.length} item${o.items.length > 1 ? "s" : ""}</small></span><span>${inr(o.total)} ›</span></button>`).join("") : `<p class="sub">No orders yet. Add a silk to your bag and order on WhatsApp.</p>`}
+    <button class="btn ghostdark" id="signout">Sign out</button></div>`);
+  $$("[data-track]").forEach((b) => (b.onclick = () => { closeSheet(); $("#orderid").value = b.dataset.track; trackOrder(b.dataset.track); location.hash = "track"; }));
+  $("#signout").onclick = () => { localStorage.removeItem(SESSION_KEY); closeSheet(); renderAcct(); toast("You're signed out"); };
+}
+const initials = (n) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
+function renderAcct() {
+  const u = currentUser(), b = $("#acct");
+  b.classList.toggle("in", !!u);
+  $("#acctname").textContent = u ? u.name.split(" ")[0] : "Sign in";
+  b.setAttribute("aria-label", u ? "Your account" : "Sign in");
+}
+$("#acct").onclick = () => (currentUser() ? accountSheet() : signInForm());
+renderAcct();
