@@ -107,7 +107,7 @@ onScroll(models, () => showLook());
 models.onclick = (e) => { const m = e.target.closest(".model"); if (!m) return; if (wide.matches) showLook(+m.dataset.i); else toSlide(models, +m.dataset.i); };
 
 /* ---------- pick a silk ---------- */
-const CARDS = [["MAGENTA", "SHOT SILK", "#4a14d8", 1, 29800], ["PALACE", "CHECK", "#d90f2e", 0, 19900], ["BENGAL", "GARDEN", "#f2ad00", 4, 24600], ["KANCHI", "RANI", "#c40f45", 3, 32400], ["BENARES", "GOLD", "#d9a800", 5, 41800], ["KOORAI", "CHECK", "#0f9d3a", 2, 18600], ["MONSOON", "TEAL", "#1166d6", 2, 27500], ["SUNSET", "ZARI", "#f07a00", 5, 30900]];
+const CARDS = [["MAGENTA", "SHOT SILK", "linear-gradient(160deg,#4a1a5e,#1c0a26)", 1, 29800], ["PALACE", "CHECK", "linear-gradient(160deg,#6e1022,#24060c)", 0, 19900], ["BENGAL", "GARDEN", "linear-gradient(160deg,#7a5418,#2a1a06)", 4, 24600], ["KANCHI", "RANI", "linear-gradient(160deg,#6b1036,#240612)", 3, 32400], ["BENARES", "GOLD", "linear-gradient(160deg,#6e5626,#241a08)", 5, 41800], ["KOORAI", "CHECK", "linear-gradient(160deg,#0f4a35,#041a12)", 2, 18600], ["MONSOON", "TEAL", "linear-gradient(160deg,#0f4552,#04171c)", 2, 27500], ["SUNSET", "ZARI", "linear-gradient(160deg,#7a3412,#2a0f04)", 5, 30900]];
 const cards = $("#cards");
 cards.innerHTML = CARDS.map(([a, b, bg, m, price], i) => `<article class="card" style="background:${bg}"><h3>${a}<br>${b}</h3><img loading="lazy" src="${img("model" + m)}" alt="${a} ${b}"><span>${inr(price)}</span><button class="heart" aria-label="Like">♡</button><button data-card="${i}" aria-label="Add">＋</button></article>`).join("");
 const tilt = () => {
@@ -410,3 +410,10 @@ function showOrders() {
 $("#trackform").onsubmit = (e) => { e.preventDefault(); trackOrder($("#orderid").value); };
 $("#myorders").onclick = (e) => { const b = e.target.closest("[data-oid]"); if (b) { $("#orderid").value = b.dataset.oid; trackOrder(b.dataset.oid); } };
 showOrders();
+
+/* cinematic reveal of chapter headings */
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.remove("pre"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px" });
+  $$(".pad>h2").forEach((h) => { if (h.getBoundingClientRect().top > innerHeight) { h.classList.add("pre"); io.observe(h); } });
+})();

@@ -508,3 +508,151 @@ header.scrolled .pill{box-shadow:0 12px 34px rgba(40,0,15,.4)}
 }
 /* headings on dark panels stay light */
 .cin h2,footer h2{color:#fff}
+
+/* ═════════════════════════════════════════════════════════════
+   THEME · MIDNIGHT ZARI — cinematic dark, champagne gold, wine
+   ═════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#0c0909;--panel:#151010;--panel2:#1d1615;--line:rgba(217,183,122,.16);
+  --gold:#d9b77a;--gold2:#f0d9a8;--champ:linear-gradient(135deg,#f3dfb2,#d9b77a 50%,#b08a4c);
+  --maroon:#7a1634;--red:#8f1d3f;--wine:#5a0f26;
+  --ink:#f3ece2;--soft:#a3968a;--cream:#151010
+}
+html,body{background:var(--bg);color:var(--ink)}
+::selection{background:var(--gold);color:#1a0e08}
+
+/* film grain over everything, very faint */
+body:after{content:"";position:fixed;inset:-50%;z-index:200;pointer-events:none;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+/* type */
+h2{color:var(--ink)}
+h2 em,h1 em{color:transparent;background:var(--champ);-webkit-background-clip:text;background-clip:text;font-style:italic;padding-right:.08em}
+h3{color:var(--ink)}
+.sub{color:var(--soft)}
+.eyebrow{color:var(--gold)}
+.eyebrow:after{color:var(--gold)}
+
+/* sections: soft gold hairline between chapters */
+main>section+section,main>.ribbon+section{border-top:1px solid var(--line)}
+.pad{background:radial-gradient(120% 60% at 50% 0,rgba(122,22,52,.12),transparent 60%)}
+
+/* buttons */
+.btn{background:linear-gradient(135deg,#9b2246,#6a1029);color:#fff;box-shadow:0 12px 30px -10px rgba(143,29,63,.7)}
+.btn.gold{background:var(--champ);color:#1f1208;box-shadow:0 12px 32px -10px rgba(217,183,122,.55)}
+.btn.ghost{background:rgba(255,255,255,.04);border:1px solid rgba(240,217,168,.45);color:var(--gold2)}
+.btn.light{background:transparent;border:1px solid var(--gold);color:var(--gold2)}
+.btn.wa-btn{background:#1f9d55}
+
+/* header: smoked glass */
+.pill{background:rgba(14,10,10,.72);border:1px solid var(--line);box-shadow:0 14px 40px -12px rgba(0,0,0,.8)}
+.logo b{color:#f6ecdc}.logo small{color:var(--gold)}
+.store{background:var(--champ);color:#1f1208}
+.bagbtn em{background:var(--gold);color:#1f1208}
+#chips a{background:rgba(20,14,14,.85);color:#e9dccb;border:1px solid var(--line);box-shadow:none}
+#chips a.on{background:var(--champ);color:#1f1208;border-color:transparent}
+
+/* curtain + hero: deeper, letterboxed, vignetted */
+#curtain .drape{filter:brightness(.8) saturate(1.05) contrast(1.05)}
+.cbrand b{color:#f6ecdc}.cbrand small{color:var(--gold2)}
+.hero{background:#080606}
+.film video{filter:saturate(1.05) contrast(1.08) brightness(.92)}
+.film:after{background:linear-gradient(transparent 40%,#080606)}
+.film:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 0 160px 40px rgba(0,0,0,.75)}
+.tag{background:rgba(217,183,122,.08);border-color:rgba(217,183,122,.4);color:var(--gold2)}
+.hero h1 .shine{background-image:linear-gradient(100deg,#f6ecdc 20%,#d9b77a 40%,#fff4dc 50%,#b08a4c 60%,#f6ecdc 80%)}
+#caption{color:#f3e6cf}
+.glow{background:radial-gradient(460px circle at var(--mx,70%) var(--my,40%),rgba(217,183,122,.13),transparent 60%)}
+
+/* ribbon + ticker */
+.ribbon{background:linear-gradient(90deg,#3b0a19,#6a1029,#3b0a19);color:var(--gold2);border-block:1px solid rgba(217,183,122,.35)}
+.ticker{background:#080606;color:#cbb994;border-top:1px solid var(--line)}
+
+/* promise strip */
+.promise{background:var(--line);border-color:var(--line)}
+.promise div{background:var(--panel)}
+.promise b{color:var(--gold2)}.promise i{color:var(--gold)}
+@media (min-width:900px){.promise{background:var(--panel)}.promise div{border-color:var(--line)}}
+
+/* moods arches: gold frame on dark */
+.arch{background:linear-gradient(180deg,#f0d9a8,#9c7a40)}
+.arches figcaption{color:#e9dccb}
+
+/* try the look */
+.model img{filter:drop-shadow(0 30px 30px rgba(0,0,0,.6))}
+.models{background:radial-gradient(50% 60% at 50% 70%,rgba(217,183,122,.12),transparent 70%)}
+.dots i{background:#3a2f2c}.dots i.on{background:var(--gold)}
+.piece{background:var(--panel2);border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+.piece img{background:radial-gradient(circle,#f5ede2 0,#e8dccb 70%);border-radius:12px;padding:4px}
+
+/* pick-a-silk cards: jewel tones instead of flat brights */
+.card{box-shadow:0 30px 60px -20px rgba(0,0,0,.85);border:1px solid rgba(240,217,168,.18)}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(80% 50% at 50% 60%,rgba(255,240,210,.18),transparent 70%),linear-gradient(transparent 60%,rgba(0,0,0,.45))}
+.card h3{color:#f6ecdc}
+.card button{background:rgba(10,7,7,.85);border:1px solid rgba(240,217,168,.3)}
+.card .heart{background:rgba(246,236,220,.95);color:#7a1634;border:0}
+
+/* the rack */
+.filters button{background:transparent;border-color:var(--line);color:#cbbfb0}
+.filters button.on{background:var(--champ);border-color:transparent;color:#1f1208}
+.railwrap:before{background:linear-gradient(#f0d9a8,#8a6a35)}
+.hang img{filter:drop-shadow(0 20px 22px rgba(0,0,0,.55))}
+
+/* devotion + drape */
+.tall figure{border:1px solid var(--line)}
+.tall figcaption{background:linear-gradient(transparent,rgba(5,3,3,.92))}
+.tall figcaption b{color:var(--gold2)}
+.script{color:var(--gold)}
+.drapefilm{position:relative;border:1px solid var(--line)}
+.drapefilm:before,.drapefilm:after{content:"";position:absolute;left:0;right:0;height:7%;background:#000;z-index:1}
+.drapefilm:before{top:0}.drapefilm:after{bottom:0}
+
+/* bridal + reels */
+.bride{border:1px solid rgba(240,217,168,.25)}
+.phones button{border:1px solid var(--line)}
+.phones i{background:rgba(246,236,220,.9);color:#1f1208}
+
+/* weave */
+.swatches button{border-color:var(--line)}
+.swatches button.on{outline-color:var(--gold)}
+#threads li{border-color:var(--line)}#threads li.set{color:var(--ink)}
+.total b{color:var(--gold2)}
+
+/* tracking */
+.trackform input{background:var(--panel2);border-color:var(--line);color:var(--ink)}
+.trackform input::placeholder{color:#7b6e64}
+.myorders button{background:var(--panel2);border-color:var(--line);color:var(--gold2)}
+.tcard{background:linear-gradient(180deg,var(--panel2),var(--panel));border-color:var(--line);box-shadow:0 30px 60px -24px rgba(0,0,0,.9)}
+.thead{border-color:var(--line)}.thead>b{color:var(--gold2)}
+.steps i{background:var(--panel);border-color:#4a3c36}
+.steps li:not(:last-child):before{background:#3a2f2c}
+.steps li.done:not(:last-child):before{background:linear-gradient(var(--gold),#3a2f2c)}
+.steps li.done i{background:var(--gold);border-color:var(--gold)}
+.steps li:not(.done) b{color:#b3a596}
+.steps time{color:var(--gold2)}
+.note{background:rgba(217,183,122,.07);color:var(--soft)}
+.titems div{border-color:var(--line)}
+
+/* concierge + footer */
+.cin{background:radial-gradient(circle at 85% 0,rgba(217,183,122,.22),transparent 45%),linear-gradient(150deg,#140d0d,#3b0a19 60%,#5a0f26);border-color:rgba(217,183,122,.3)}
+.cin h2 em{color:var(--gold2);background:none}
+footer{background:radial-gradient(circle at 100% 0,rgba(217,183,122,.1),transparent 40%),#080606;border-top:1px solid var(--line)}
+footer h2 em{background:none;color:var(--gold2)}
+.cols h4{color:var(--gold)}
+
+/* sheets, toast */
+#shade{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
+#sheet{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+#sheet .line{border-color:var(--line)}#sheet .line button{color:var(--gold2)}
+#toast{background:var(--champ);color:#1f1208}
+
+/* cinematic reveal for chapter headings */
+.pad>h2{transition:opacity 1s,transform 1s,letter-spacing 1.2s}
+.pad>h2.pre{opacity:0;transform:translateY(24px);letter-spacing:.04em}
+
+/* slider arrows */
+.arrow{background:rgba(20,14,14,.9);color:var(--gold2);border:1px solid var(--line)}
+.arrow:hover{background:var(--champ);color:#1f1208}
+@media (prefers-reduced-motion:reduce){body:after{animation:none}.pad>h2.pre{opacity:1;transform:none}}
