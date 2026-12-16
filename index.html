@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#70102f">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -24,7 +24,7 @@
     <a class="store" href="#pick">Shop ↗</a>
   </div>
   <nav id="chips">
-    <a href="#top">Home</a><a href="#look">Try the Look</a><a href="#pick">Pick a Silk</a><a href="#rack">The Rack</a><a href="#muse">The Muse</a><a href="#bridal">Bridal</a><a href="#weave">The Weave</a>
+    <a href="#top">Home</a><a href="#look">Try the Look</a><a href="#pick">Pick a Silk</a><a href="#rack">The Rack</a><a href="#muse">The Muse</a><a href="#bridal">Bridal</a><a href="#weave">The Weave</a><a href="#track">Track Order</a>
   </nav>
 </header>
 
@@ -133,6 +133,19 @@
   <div class="total"><span>Your weave</span><b id="sum">₹0</b></div>
   <button class="btn gold wide" id="addweave" disabled>Pick 3 silks</button>
 </section>
+<!-- TRACK -->
+<section id="track" class="pad">
+  <span class="eyebrow mid">AFTER YOU ORDER</span>
+  <h2 class="mid">Track your <em>order</em></h2>
+  <p class="sub mid">Enter the order ID from your WhatsApp order message.</p>
+  <form id="trackform" class="trackform" autocomplete="off">
+    <input id="orderid" placeholder="e.g. HV-261216-4821" aria-label="Order ID" spellcheck="false">
+    <button class="btn" type="submit">Track</button>
+  </form>
+  <div id="myorders" class="myorders"></div>
+  <div id="trackout"></div>
+</section>
+
 <!-- CONCIERGE -->
 <section class="concierge">
   <div class="cin">
@@ -154,7 +167,7 @@
   <div class="cols">
     <div><h4>SHOP</h4><a href="#rack">Silk sarees</a><a href="#rack">Lehengas</a><a href="#bridal">Bridal edit</a><a href="#rack">Blouses</a></div>
     <div><h4>THE LOOKS</h4><a href="#look">Try the look</a><a href="#pick">Pick a silk</a><a href="#rack">The rack</a><a href="#muse">Muse reels</a></div>
-    <div><h4>CONTACT</h4><a href="https://wa.me/919317142434?text=Hi%20HAVINS%20VASTRIKA%2C%20I%27d%20like%20to%20see%20your%20Banarasi%20silk%20collection." target="_blank" rel="noreferrer">WhatsApp</a><a href="tel:+919317142434">+91 93171 42434</a><a href="#weave">Custom weave</a></div>
+    <div><h4>CONTACT</h4><a href="https://wa.me/919317142434?text=Hi%20HAVINS%20VASTRIKA%2C%20I%27d%20like%20to%20see%20your%20Banarasi%20silk%20collection." target="_blank" rel="noreferrer">WhatsApp</a><a href="tel:+919317142434">+91 93171 42434</a><a href="#weave">Custom weave</a><a href="#track">Track your order</a></div>
   </div>
   <p class="legal"><span>© 2026 HAVINS VASTRIKA. All rights reserved.</span><span>Website by <a href="https://havins.in" target="_blank" rel="noopener">Havins</a></span></p>
 </footer>
@@ -166,6 +179,6 @@
 <aside id="sheet" hidden></aside>
 <div id="story" hidden></div>
 <div id="toast"></div>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

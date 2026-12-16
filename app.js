@@ -32,9 +32,15 @@ $("#shade").onclick = closeSheet;
 function openBag() {
   if (!bag.length) return sheet("<h3>Your bag is empty</h3><p class='sub'>Tap ＋ on any silk to add it.</p>");
   const total = bag.reduce((s, x) => s + x.price, 0);
-  const text = "Hi HAVINS VASTRIKA, I'd like to order:\n" + bag.map((x) => `${x.name} ${inr(x.price)}`).join("\n") + `\nTotal ${inr(total)}`;
+  const id = newOrderId();
+  const text = `Hi HAVINS VASTRIKA, I'd like to order (Order ID ${id}):\n` + bag.map((x) => `${x.name} ${inr(x.price)}`).join("\n") + `\nTotal ${inr(total)}`;
   sheet("<h3>Your bag</h3>" + bag.map((x, i) => `<div class="line"><span>${x.name}</span><span>${inr(x.price)} <button data-del="${i}">✕</button></span></div>`).join("") +
-    `<div class="line"><b>Total</b><b>${inr(total)}</b></div><a class="btn" target="_blank" rel="noreferrer" href="https://wa.me/919317142434?text=${encodeURIComponent(text)}">Order on WhatsApp</a>`);
+    `<div class="line"><b>Total</b><b>${inr(total)}</b></div><p class="sub">Your order ID is <b>${id}</b>. Keep it to track your order.</p><a class="btn" id="placeorder" target="_blank" rel="noreferrer" href="https://wa.me/919317142434?text=${encodeURIComponent(text)}">Order on WhatsApp</a>`);
+  $("#placeorder").onclick = () => {
+    saveOrder({ id, items: bag.map((x) => ({ ...x })), total, ts: Date.now() });
+    bag.length = 0; $("#count").textContent = 0;
+    setTimeout(() => { closeSheet(); showOrders(); trackOrder(id); location.hash = "track"; }, 300);
+  };
   $$("[data-del]").forEach((b) => (b.onclick = () => { bag.splice(+b.dataset.del, 1); $("#count").textContent = bag.length; openBag(); }));
 }
 $("[data-bag]").onclick = openBag;
@@ -358,3 +364,49 @@ requestAnimationFrame(() => {
     if (!calm && wide.matches && scrollY < innerHeight) vid.style.translate = `0 ${scrollY * 0.25}px`;
   }, { passive: true });
 })();
+
+/* ---------- order tracking ----------
+   Orders are placed on WhatsApp, so there is no server: each order gets an ID that goes into
+   the WhatsApp message and is remembered on this device. The timeline shows expected dates;
+   the shop confirms the live status on WhatsApp. */
+const ORDERS_KEY = "hv-orders";
+const loadOrders = () => { try { return JSON.parse(localStorage.getItem(ORDERS_KEY)) || []; } catch { return []; } };
+function saveOrder(o) { const all = loadOrders().filter((x) => x.id !== o.id); all.unshift(o); localStorage.setItem(ORDERS_KEY, JSON.stringify(all.slice(0, 20))); }
+function newOrderId() {
+  const d = new Date(), p = (n) => String(n).padStart(2, "0");
+  return `HV-${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}-${1000 + Math.floor(Math.random() * 9000)}`;
+}
+const day = 864e5;
+const fmt = (t) => new Date(t).toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+const waStatus = (id) => `https://wa.me/919317142434?text=${encodeURIComponent(`Hi HAVINS VASTRIKA, what is the status of my order ${id}?`)}`;
+const esc = (s) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+function trackOrder(raw) {
+  const id = raw.trim().toUpperCase(), out = $("#trackout");
+  if (!id) return (out.innerHTML = "");
+  const o = loadOrders().find((x) => x.id === id);
+  if (!o) {
+    out.innerHTML = `<div class="tcard"><h3>${esc(id)}</h3><p class="sub">This order was placed from another phone or browser, so its details aren't saved here. Ask us on WhatsApp and we'll send the live status and courier link.</p><a class="btn wa-btn" target="_blank" rel="noreferrer" href="${waStatus(id)}">Ask for status on WhatsApp</a></div>`;
+    return;
+  }
+  const steps = [
+    ["Order placed", "Sent to us on WhatsApp", o.ts, true],
+    ["Confirmed", "Payment and details confirmed by our team", o.ts + day, false],
+    ["Packed & dispatched", "Folded in tissue, handed to courier", o.ts + 3 * day, false],
+    ["Delivered", "At your door, anywhere in India", o.ts + 7 * day, false],
+  ];
+  out.innerHTML = `<div class="tcard">
+    <div class="thead"><div><span class="eyebrow">ORDER</span><h3>${o.id}</h3></div><b>${inr(o.total)}</b></div>
+    <ol class="steps">${steps.map(([t, d, at, done], i) => `<li class="${done ? "done" : i === 1 ? "next" : ""}"><i></i><div><b>${t}</b><span>${d}</span></div><time>${done ? fmt(at) : "by " + fmt(at)}</time></li>`).join("")}</ol>
+    <p class="note">Dates after "Order placed" are estimates. We send the live status and your courier tracking link on WhatsApp.</p>
+    <div class="titems">${o.items.map((x) => `<div><span>${esc(x.name)}</span><span>${inr(x.price)}</span></div>`).join("")}</div>
+    <a class="btn wa-btn" target="_blank" rel="noreferrer" href="${waStatus(o.id)}">Get live status on WhatsApp</a>
+  </div>`;
+}
+function showOrders() {
+  const all = loadOrders();
+  $("#myorders").innerHTML = all.length ? `<span>Orders on this device:</span>` + all.map((o) => `<button data-oid="${o.id}">${o.id}</button>`).join("") : "";
+}
+$("#trackform").onsubmit = (e) => { e.preventDefault(); trackOrder($("#orderid").value); };
+$("#myorders").onclick = (e) => { const b = e.target.closest("[data-oid]"); if (b) { $("#orderid").value = b.dataset.oid; trackOrder(b.dataset.oid); } };
+showOrders();
