@@ -1,0 +1,321 @@
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const inr = (n) => "₹" + n.toLocaleString("en-IN");
+const img = (n) => `a/${n}.webp`;
+
+const LOOKS = ["Royal Blue Banarasi", "Rani Pink Silk", "Peacock Teal Zari", "Jamuni Brocade", "Ivory Tissue Gold", "Kesar Orange Silk"];
+const PHOTOS = ["p3", "p4", "p11", "p15", "p39", "p5", "p2", "p16", "p20", "p23"];
+const SILKS = ["Marina Morning", "Temple Silk", "Kaali Banarasi", "Pachai Pattu", "Ponni Kanjivaram", "Royal Bridal", "Gulabi Zari", "Galli Sindoor", "Antique Gold", "Heritage Weave"];
+const silkPrice = (i) => 16500 + i * 1400;
+
+/* ---------- bag ---------- */
+const bag = [];
+let toastTimer;
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("on"), 1800);
+}
+function add(name, price) {
+  bag.push({ name, price });
+  $("#count").textContent = bag.length;
+  toast("Added to bag ✓");
+}
+function sheet(html) {
+  $("#sheet").innerHTML = html;
+  $("#sheet").hidden = $("#shade").hidden = false;
+}
+const closeSheet = () => { $("#sheet").hidden = $("#shade").hidden = true; };
+$("#shade").onclick = closeSheet;
+function openBag() {
+  if (!bag.length) return sheet("<h3>Your bag is empty</h3><p class='sub'>Tap ＋ on any silk to add it.</p>");
+  const total = bag.reduce((s, x) => s + x.price, 0);
+  const text = "WEB - Demo order:\n" + bag.map((x) => `${x.name} ${inr(x.price)}`).join("\n") + `\nTotal ${inr(total)}`;
+  sheet("<h3>Your bag</h3>" + bag.map((x, i) => `<div class="line"><span>${x.name}</span><span>${inr(x.price)} <button data-del="${i}">✕</button></span></div>`).join("") +
+    `<div class="line"><b>Total</b><b>${inr(total)}</b></div><a class="btn" target="_blank" rel="noreferrer" href="https://wa.me/918708186610?text=${encodeURIComponent(text)}">Order on WhatsApp</a>`);
+  $$("[data-del]").forEach((b) => (b.onclick = () => { bag.splice(+b.dataset.del, 1); $("#count").textContent = bag.length; openBag(); }));
+}
+$("[data-bag]").onclick = openBag;
+
+/* index of the slide nearest the middle of a scroller */
+function centred(el) {
+  const mid = el.getBoundingClientRect().left + el.clientWidth / 2;
+  let best = 0, d = 1e9;
+  [...el.children].forEach((c, i) => {
+    const r = c.getBoundingClientRect();
+    const x = Math.abs(r.left + r.width / 2 - mid);
+    if (x < d) { d = x; best = i; }
+  });
+  return best;
+}
+const toSlide = (el, i, smooth = true) => {
+  const c = el.children[i];
+  if (c) el.scrollTo({ left: c.offsetLeft - el.offsetLeft - (el.clientWidth - c.offsetWidth) / 2, behavior: smooth ? "smooth" : "instant" });
+};
+const onScroll = (el, fn) => {
+  let raf;
+  el.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fn); }, { passive: true });
+};
+
+/* ---------- hero captions, in step with the film ---------- */
+const film = $(".film video");
+const caption = $("#caption");
+const LINES = [[0, "Woven by hand, thread by thread."], [2.6, "Gold that catches temple light."], [5, "Made to move with you."], [7.4, "An heirloom from the first fold."]];
+let line = "";
+film.ontimeupdate = () => {
+  const next = [...LINES].reverse().find(([t]) => film.currentTime >= t)[1];
+  if (next === line) return;
+  line = next;
+  caption.classList.add("out");
+  setTimeout(() => { caption.textContent = next; caption.classList.remove("out"); }, 250);
+};
+
+/* ---------- six moods ---------- */
+$("#arches").innerHTML = ["p3", "p4", "p11", "p15", "p39", "p5"].map((p, i) =>
+  `<figure class="rv" style="transition-delay:${i * 70}ms"><div class="arch"><img loading="lazy" src="${img(p)}" alt=""></div><figcaption>${["Wedding Guest", "Temple Silk", "Bridal Gold", "Royal Red", "Festive Silk", "Heritage"][i]}</figcaption></figure>`).join("");
+
+/* ---------- try the look ---------- */
+const models = $("#models");
+models.innerHTML = LOOKS.map((n, i) => `<div class="model" data-i="${i}"><img src="${img("model" + i)}" alt="${n}"><i class="hot" style="top:30%;left:46%"></i><i class="hot" style="top:56%;left:38%"></i><i class="hot" style="top:74%;left:56%"></i></div>`).join("");
+$("#dots").innerHTML = LOOKS.map(() => "<i></i>").join("");
+const PIECES = ["Saree", "Blouse", "Lehenga", "Border", "Drape"];
+let look = -1;
+const wide = matchMedia("(min-width:900px)");
+function showLook(pick) {
+  const i = typeof pick === "number" ? pick : centred(models);
+  if (i === look) return;
+  look = i;
+  $$(".model").forEach((m, j) => m.classList.toggle("on", i === j));
+  $$("#dots i").forEach((d, j) => d.classList.toggle("on", i === j));
+  $("#lookname").textContent = LOOKS[i];
+  const items = [0, 6, 7, 3, 9].map((n) => (n + i) % 12);
+  const prices = items.map((n) => 2400 + (n % 7) * 900);
+  $("#pieces").innerHTML = items.map((n, j) => `<div class="piece"><img src="${img("item" + n)}" alt=""><b>${PIECES[j]}</b><br>${inr(prices[j])}</div>`).join("");
+  const total = prices.reduce((a, b) => a + b, 0);
+  $("#addlook").textContent = `Add the look · ${inr(total)}`;
+  $("#addlook").onclick = () => add(LOOKS[i] + " (full look)", total);
+}
+onScroll(models, () => showLook());
+models.onclick = (e) => { const m = e.target.closest(".model"); if (!m) return; if (wide.matches) showLook(+m.dataset.i); else toSlide(models, +m.dataset.i); };
+
+/* ---------- pick a silk ---------- */
+const CARDS = [["MAGENTA", "SHOT SILK", "#4a14d8", 1, 29800], ["PALACE", "CHECK", "#d90f2e", 0, 19900], ["BENGAL", "GARDEN", "#f2ad00", 4, 24600], ["KANCHI", "RANI", "#c40f45", 3, 32400], ["BENARES", "GOLD", "#d9a800", 5, 41800], ["KOORAI", "CHECK", "#0f9d3a", 2, 18600], ["MONSOON", "TEAL", "#1166d6", 2, 27500], ["SUNSET", "ZARI", "#f07a00", 5, 30900]];
+const cards = $("#cards");
+cards.innerHTML = CARDS.map(([a, b, bg, m, price], i) => `<article class="card" style="background:${bg}"><h3>${a}<br>${b}</h3><img loading="lazy" src="${img("model" + m)}" alt="${a} ${b}"><span>${inr(price)}</span><button class="heart" aria-label="Like">♡</button><button data-card="${i}" aria-label="Add">＋</button></article>`).join("");
+const tilt = () => {
+  const mid = cards.getBoundingClientRect().left + cards.clientWidth / 2;
+  [...cards.children].forEach((c) => {
+    const r = c.getBoundingClientRect();
+    const q = Math.max(-1.4, Math.min(1.4, (r.left + r.width / 2 - mid) / cards.clientWidth));
+    c.style.transform = `translateY(${q * q * 36}px) rotate(${q * 9}deg)`;
+  });
+};
+onScroll(cards, tilt);
+cards.onclick = (e) => {
+  const h = e.target.closest(".heart");
+  if (h) return (h.textContent = h.textContent === "♡" ? "♥" : "♡");
+  const b = e.target.closest("[data-card]");
+  if (b) { const c = CARDS[+b.dataset.card]; add(`${c[0]} ${c[1]}`, c[4]); }
+};
+
+/* ---------- the rail ---------- */
+const KIND = ["Silk Sarees", "Silk Sarees", "Silk Sarees", "Silk Sarees", "Silk Sarees", "Silk Sarees", "Blouses", "Lehengas", "Blouses", "Lehengas", "Blouses", "Lehengas"];
+const ITEM_NAMES = ["Rani Check Silk", "Koorai Check Silk", "Indigo Madras Silk", "Sunset Madras Silk", "Peacock Madras Silk", "Gulal Check Silk", "Sindoor Zari Blouse", "Peacock Lehenga", "Haldi Zari Blouse", "Rani Lehenga", "Panna Zari Blouse", "Jamuni Lehenga"];
+const ITEM_PRICE = [16900, 18600, 21400, 22140, 27500, 19800, 4200, 32500, 3900, 38400, 4600, 35200];
+const rail = $("#rail");
+function fillRail(kind) {
+  rail.innerHTML = ITEM_NAMES.map((n, i) => ({ n, i })).filter((x) => kind === "All pieces" || KIND[x.i] === kind)
+    .map((x, k) => `<div class="hang" data-item="${x.i}" style="animation-delay:${k * 60}ms"><img src="${img("item" + x.i)}" alt="${x.n}"></div>`).join("");
+  rail.scrollLeft = 0;
+  markRail();
+}
+const markRail = () => { const i = centred(rail); [...rail.children].forEach((c, j) => c.classList.toggle("on", i === j)); };
+onScroll(rail, markRail);
+$("#filters").innerHTML = ["All pieces", "Silk Sarees", "Lehengas", "Blouses"].map((c, i) => `<button class="${i ? "" : "on"}">${c}</button>`).join("");
+$("#filters").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  $$("#filters button").forEach((x) => x.classList.toggle("on", x === b));
+  fillRail(b.textContent);
+};
+rail.onclick = (e) => {
+  const h = e.target.closest(".hang");
+  if (!h) return;
+  const i = +h.dataset.item;
+  if (!wide.matches && !h.classList.contains("on")) return toSlide(rail, [...rail.children].indexOf(h));
+  sheet(`<img class="hero-img" src="${img("item" + i)}" alt=""><h3>${ITEM_NAMES[i]}</h3><p class="sub">${KIND[i]} · ${inr(ITEM_PRICE[i])}</p><button class="btn" id="sheetadd">Add to bag</button>`);
+  $("#sheetadd").onclick = () => { add(ITEM_NAMES[i], ITEM_PRICE[i]); closeSheet(); };
+};
+
+/* ---------- devotion, drape columns ---------- */
+$("#tall").innerHTML = PHOTOS.map((p, i) => `<figure><img loading="lazy" src="${img(p)}" alt=""><figcaption>${SILKS[i]}<b>${inr(silkPrice(i))}</b></figcaption></figure>`).join("");
+const strip = (list) => `<div class="run">${[...list, ...list].map((p) => `<img loading="lazy" src="${img(p)}" alt="">`).join("")}</div>`;
+$("#columnA").innerHTML = strip(PHOTOS.slice(0, 5));
+$("#columnB").innerHTML = strip(PHOTOS.slice(5));
+$$(".run").forEach((r) => { if (!r.querySelector("img")) r.textContent = r.textContent.repeat(2); });
+
+/* ---------- bridal fan ---------- */
+const BRIDE = [["p31", "Manjal Kalyanam Pattu", 46800], ["p33", "Sindoor Patti Vine", 52400], ["p35", "Rani Bridal Drape", 39900], ["p37", "Bandhej Sangeet Silk", 34500], ["p38", "Courtyard Red Zari", 48200], ["p39", "Royal Red Kanjivaram", 61000], ["p25", "Mehendi Morning Silk", 29800]];
+const fan = $("#fan");
+fan.innerHTML = BRIDE.map(([p, n]) => `<div class="bride"><img loading="lazy" src="${img(p)}" alt="${n}"></div>`).join("");
+let bride = 0;
+const spread = () => {
+  const mid = fan.getBoundingClientRect().left + fan.clientWidth / 2;
+  [...fan.children].forEach((c) => {
+    const d = (c.offsetLeft - fan.scrollLeft + c.offsetWidth / 2 + fan.getBoundingClientRect().left - fan.offsetLeft - mid) / c.offsetWidth;
+    const q = Math.max(-2, Math.min(2, d));
+    c.style.transform = `translateY(${Math.abs(q) * 14}px) rotate(${q * 9}deg) scale(${1 - Math.min(1, Math.abs(q)) * 0.14})`;
+  });
+  bride = centred(fan);
+  $("#bridename").textContent = BRIDE[bride][1];
+};
+onScroll(fan, spread);
+fan.onclick = (e) => { const c = e.target.closest(".bride"); if (c) toSlide(fan, [...fan.children].indexOf(c)); };
+$("#bridadd").onclick = () => add(BRIDE[bride][1], BRIDE[bride][2]);
+
+/* ---------- stories ---------- */
+$("#phones").innerHTML = PHOTOS.map((p, i) => `<button data-story="${i}"><img loading="lazy" src="${img(p)}" alt=""><i>▶</i><span>${SILKS[i]}</span></button>`).join("");
+const story = $("#story");
+let storyTimer, at = 0;
+function closeStory() { clearTimeout(storyTimer); story.hidden = true; document.body.style.overflow = ""; }
+function showStory(i) {
+  if (i < 0) i = 0;
+  if (i >= PHOTOS.length) return closeStory();
+  at = i;
+  story.hidden = false;
+  document.body.style.overflow = "hidden";
+  story.innerHTML = `<img src="${img(PHOTOS[i])}" alt=""><div class="veil"></div><div class="bars">${PHOTOS.map((_, j) => `<i class="${j < i ? "done" : j === i ? "now" : ""}"></i>`).join("")}</div><div class="who">❁ havins vastrika</div><button class="x">✕</button><button class="tap" style="left:0" aria-label="Previous"></button><button class="tap" style="right:0" aria-label="Next"></button><div class="info"><div><h3>${SILKS[i]}</h3><b>${inr(silkPrice(i))}</b></div><button class="btn">Add to bag</button></div>`;
+  const [prev, next] = $$(".tap", story);
+  prev.onclick = () => showStory(at - 1);
+  next.onclick = () => showStory(at + 1);
+  $(".x", story).onclick = closeStory;
+  $(".info .btn", story).onclick = () => add(SILKS[i], silkPrice(i));
+  clearTimeout(storyTimer);
+  storyTimer = setTimeout(() => showStory(at + 1), 4000);
+}
+$("#phones").onclick = (e) => { const b = e.target.closest("[data-story]"); if (b) showStory(+b.dataset.story); };
+
+/* ---------- three silks, one weave ---------- */
+const picked = [];
+$("#swatches").innerHTML = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => `<button data-s="${i}" style="background-image:url(${img("item" + i)})" aria-label="${ITEM_NAMES[i]}"></button>`).join("");
+/* a solid square of cloth cut from the middle of each piece (the photos have see-through edges) */
+const fabric = ITEM_NAMES.map((_, i) => {
+  const cloth = document.createElement("canvas");
+  const m = new Image();
+  m.onload = () => {
+    cloth.width = cloth.height = 240;
+    cloth.getContext("2d").drawImage(m, m.width * 0.3, m.height * 0.48, m.width * 0.4, m.width * 0.4, 0, 0, 240, 240);
+    cloth.ready = true;
+  };
+  m.src = img("item" + i);
+  return cloth;
+});
+function weaveText() {
+  $("#threads").innerHTML = [0, 1, 2].map((j) => `<li class="${picked[j] === undefined ? "" : "set"}">${j + 1}. ${picked[j] === undefined ? "Thread waiting" : ITEM_NAMES[picked[j]] + " · " + inr(ITEM_PRICE[picked[j]])}</li>`).join("");
+  const sum = picked.reduce((s, i) => s + ITEM_PRICE[i], 0);
+  $("#sum").textContent = inr(sum);
+  const b = $("#addweave");
+  b.disabled = picked.length < 3;
+  b.textContent = picked.length < 3 ? `Pick ${3 - picked.length} more silk${picked.length === 2 ? "" : "s"}` : "Add weave to bag";
+  $("#weavename").textContent = picked.length === 3 ? "Woven as one" : picked.length ? ITEM_NAMES[picked[picked.length - 1]] : "Choose a silk to weave it in";
+  $$("#swatches button").forEach((x) => x.classList.toggle("on", picked.includes(+x.dataset.s)));
+}
+$("#swatches").onclick = (e) => {
+  const b = e.target.closest("[data-s]");
+  if (!b) return;
+  const i = +b.dataset.s, k = picked.indexOf(i);
+  if (k >= 0) picked.splice(k, 1);
+  else { if (picked.length === 3) picked.shift(); picked.push(i); }
+  weaveText();
+};
+$("#addweave").onclick = () => add("Custom weave: " + picked.map((i) => ITEM_NAMES[i]).join(" + "), picked.reduce((s, i) => s + ITEM_PRICE[i], 0));
+
+const canvas = $("#braid"), ctx = canvas.getContext("2d");
+let amp = 0, weaving = false;
+function braid(ms) {
+  const t = ms / 1000, dpr = Math.min(2, devicePixelRatio || 1), W = canvas.clientWidth, H = canvas.clientHeight;
+  if (canvas.width !== Math.round(W * dpr)) { canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  amp += ((picked.length === 3 ? 1 : 0) - amp) * 0.035;
+  const segs = [], N = 56, dx = W / N;
+  [0, 1, 2].forEach((j) => {
+    const has = picked[j] !== undefined;
+    const at = (x) => {
+      const th = x * 0.032 + (j * Math.PI * 2) / 3 - t * 2.4;
+      return {
+        y: (H / 2 + (j - 1) * 56 + Math.sin(x * 0.014 + j * 2 + t * 2) * 14) * (1 - amp) + (H / 2 + Math.sin(th) * 48) * amp,
+        w: has ? 46 - amp * 18 : 2,
+        z: Math.cos(th) * amp,
+      };
+    };
+    let pat = ["#c9a14a", "#8d0f3c", "#3f6fa8"][j];
+    const m = has && fabric[picked[j]];
+    if (m && m.ready) {
+      pat = ctx.createPattern(m, "repeat");
+      pat.setTransform(new DOMMatrix().translate(t * 40, 0).rotate([20, -20, 35][j]).scale(0.45));
+    }
+    for (let i = 0; i < N; i++) segs.push({ x: i * dx, a: at(i * dx), b: at((i + 1) * dx), pat });
+  });
+  segs.sort((p, q) => p.a.z - q.a.z);
+  for (const s of segs) {
+    ctx.beginPath();
+    ctx.moveTo(s.x - 0.6, s.a.y - s.a.w / 2);
+    ctx.lineTo(s.x + dx + 0.6, s.b.y - s.b.w / 2);
+    ctx.lineTo(s.x + dx + 0.6, s.b.y + s.b.w / 2);
+    ctx.lineTo(s.x - 0.6, s.a.y + s.a.w / 2);
+    ctx.closePath();
+    ctx.fillStyle = s.pat;
+    ctx.fill();
+    if (s.a.z) { ctx.fillStyle = s.a.z < 0 ? `rgba(30,0,20,${-s.a.z * 0.45})` : `rgba(255,255,255,${s.a.z * 0.15})`; ctx.fill(); }
+  }
+  if (weaving) requestAnimationFrame(braid);
+}
+new IntersectionObserver(([e]) => {
+  if (e.isIntersecting && !weaving) { weaving = true; requestAnimationFrame(braid); }
+  else if (!e.isIntersecting) weaving = false;
+}).observe(canvas);
+
+/* ---------- reveal, nav highlight, start ---------- */
+const seen = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("in")), { rootMargin: "0px 0px -5% 0px" });
+$$(".rv").forEach((el) => seen.observe(el));
+const chips = $("#chips");
+const spy = () => {
+  let on = 0;
+  $$("#chips a").forEach((a, i) => { if ($(a.getAttribute("href")).getBoundingClientRect().top < innerHeight * 0.45) on = i; });
+  $$("#chips a").forEach((a, i) => {
+    if (i === on && !a.classList.contains("on")) chips.scrollTo({ left: a.offsetLeft - chips.clientWidth / 2 + a.offsetWidth / 2, behavior: "smooth" });
+    a.classList.toggle("on", i === on);
+  });
+};
+addEventListener("scroll", spy, { passive: true });
+
+/* previous / next buttons for mouse users */
+[$("#cards"), $("#rail"), $("#tall"), $("#fan"), $("#phones")].forEach((el) => {
+  const box = document.createElement("div");
+  box.className = "slider";
+  el.before(box);
+  box.append(el);
+  [["l", "\u2039", -1], ["r", "\u203a", 1]].forEach(([side, sign, dir]) => {
+    const b = document.createElement("button");
+    b.className = "arrow " + side;
+    b.textContent = sign;
+    b.setAttribute("aria-label", dir < 0 ? "Previous" : "Next");
+    b.onclick = () => el.scrollBy({ left: dir * (el === $("#fan") ? el.firstElementChild.offsetWidth : el.clientWidth * 0.6), behavior: "smooth" });
+    box.append(b);
+  });
+});
+
+fillRail("All pieces");
+weaveText();
+spy();
+requestAnimationFrame(() => {
+  if (wide.matches) showLook(2); else { toSlide(models, 2, false); showLook(); }
+  if (!wide.matches) toSlide(cards, 1, false);
+  tilt();
+  if (!wide.matches) toSlide(rail, 2, false);
+  markRail();
+  toSlide(fan, 3, false); spread();
+});

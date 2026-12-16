@@ -1,0 +1,41 @@
+# Photo credits (Unsplash License)
+
+- p0.jpg: inesh thamotharampillai https://unsplash.com/photos/6XZWrSBo5o4
+- p35.jpg: Bulbul Ahmed https://unsplash.com/photos/Uv0BoKKdxos
+- p11.jpg: Bella Pon Fruitsia https://unsplash.com/photos/wcgCFUi_Zws
+- p4.jpg: Sabesh Photography LTD https://unsplash.com/photos/njVir8eVq1M
+- p15.jpg: Bella Pon Fruitsia https://unsplash.com/photos/y9HsMX3-mUY
+- p39.jpg: Harsh Gupta https://unsplash.com/photos/2DZmm6QKFQE
+- p3.jpg: Dhruv vishwakarma https://unsplash.com/photos/wgEWSRQuoEE
+- p42.jpg: Souravi Sinha https://unsplash.com/photos/nSBC88WAklo
+- p53.jpg: Squade Arrow https://unsplash.com/photos/RpbzwZu4ftg
+- p44.jpg: Alexander Grey https://unsplash.com/photos/Th_WZMUPnO4
+- p47.jpg: Urvi Kotasthane https://unsplash.com/photos/GRQTCeP0MqU
+- p6.jpg: Raúl Mermans García https://unsplash.com/photos/80Jj0MvJm_s
+- p7.jpg: Bulbul Ahmed https://unsplash.com/photos/xTrp1WOq2Do
+- p14.jpg: Bulbul Ahmed https://unsplash.com/photos/A7H3qmJTNJc
+- p21.jpg: Bulbul Ahmed https://unsplash.com/photos/Z528f1BWM00
+- p24.jpg: Bulbul Ahmed https://unsplash.com/photos/9rPam0CAYgM
+- p23.jpg: Bulbul Ahmed https://unsplash.com/photos/oXm1bSl87WY
+- p26.jpg: Bulbul Ahmed https://unsplash.com/photos/8yawVKD8xf4
+- p17.jpg: Bulbul Ahmed https://unsplash.com/photos/v9nCfAKxxx4
+- p18.jpg: Bulbul Ahmed https://unsplash.com/photos/tjRs987fPfg
+- p13.jpg: Bulbul Ahmed https://unsplash.com/photos/SiQTqnp-qd8
+- p19.jpg: Bulbul Ahmed https://unsplash.com/photos/1n74YwCkcKU
+- p25.jpg: Debojyoti Dutta https://unsplash.com/photos/eh_f52tFs5k
+- p27.jpg: Anil Sharma https://unsplash.com/photos/KFE22Lb6xHE
+- p2.jpg: shades by 43 https://unsplash.com/photos/Rm9DL9DmGi4
+- p9.jpg: Urvi Kotasthane https://unsplash.com/photos/gl-KSnRyhE0
+- p5.jpg: Sabesh Photography LTD https://unsplash.com/photos/Xqa_NWl4xEY
+- p29.jpg: Alok Verma https://unsplash.com/photos/ohENjR9w0bk
+- p38.jpg: AMISH THAKKAR https://unsplash.com/photos/lAY2TAhN06k
+- p37.jpg: gurpreet singh https://unsplash.com/photos/Po-nggQqplE
+- p33.jpg: Aayush(gop) Rawat https://unsplash.com/photos/VPwSJhu5uhs
+- p31.jpg: ARTO SURAJ https://unsplash.com/photos/d9RsO9BHFVQ
+- p16.jpg: Sabesh Photography LTD https://unsplash.com/photos/rjgFxE3eARQ
+- p20.jpg: Ricky Shirke https://unsplash.com/photos/UwgRBZQjs3U
+- p8.jpg: Dhruv vishwakarma https://unsplash.com/photos/ZIScMboV_YY
+- p22.jpg: Sabesh Photography LTD https://unsplash.com/photos/TPwHjQy21O4
+- p46.jpg: ghost rider https://unsplash.com/photos/auTq92xjGOg
+- p40.jpg: shades by 43 https://unsplash.com/photos/ykcXm_u84sg
+- p45.jpg: Rod Long https://unsplash.com/photos/aL7mLl5DZk4

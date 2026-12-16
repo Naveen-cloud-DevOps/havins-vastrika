@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HAVINS VASTRIKA | Banarasi Silk</title>
+<meta name="description" content="Saree store website concept by Brandzivio.">
+<meta name="theme-color" content="#70102f">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+
+<div id="curtain" aria-hidden="true">
+  <div class="drape"></div>
+  <div class="cbrand"><i>❁</i><b>HAVINS VASTRIKA</b><small>BANARASI SILK</small></div>
+</div>
+
+<header>
+  <div class="pill">
+    <a href="#top" class="logo"><b>HAVINS VASTRIKA</b><small>BANARASI SILK</small></a>
+    <button class="bagbtn" data-bag aria-label="Open bag">👜<em id="count">0</em></button>
+    <a class="store" href="#look">Shop ↗</a>
+  </div>
+  <nav id="chips">
+    <a href="#top">Home</a><a href="#look">Try the Look</a><a href="#pick">Pick a Silk</a><a href="#rack">The Rack</a><a href="#muse">The Muse</a><a href="#bridal">Bridal</a><a href="#weave">The Weave</a>
+  </nav>
+</header>
+
+<main>
+<!-- HERO -->
+<section id="top" class="hero">
+  <div class="film">
+    <video src="a/store.mp4" poster="a/store.jpg" autoplay muted loop playsinline></video>
+    <p id="caption"></p>
+  </div>
+  <div class="herotext">
+    <span class="tag">✦ BANARAS · PURE ZARI · HANDWOVEN</span>
+    <h1>Woven for<br>Every Story.</h1>
+    <p>HAVINS VASTRIKA brings the looms of Banaras home: silk in heritage colours, bordered in zari and finished by hand.</p>
+    <div class="row"><a class="btn" href="#look">Try the Look ↗</a><a class="btn light" href="#rack">Browse the Rack ↗</a></div>
+  </div>
+</section>
+
+<!-- MOODS -->
+<div class="ribbon"><div class="run">BANARASI ✦ PURE ZARI ✦ HANDWOVEN ✦ TEMPLE BORDERS ✦ BRIDAL SILK ✦ </div></div>
+<section id="moods" class="pad">
+  <span class="eyebrow">THE MOODS OF BANARAS</span>
+  <h2>Six Moods. <br><em>Timeless Drapes</em></h2>
+  <div class="arches" id="arches"></div>
+</section>
+
+<!-- TRY THE LOOK -->
+<section id="look" class="pad">
+  <h2>Try the <em>Look.</em></h2>
+  <p class="sub">Swipe the models. Tap a drape to see every piece.</p>
+  <div class="models snap" id="models"></div>
+  <div class="dots" id="dots"></div>
+  <div class="pieces">
+    <h3 id="lookname"></h3>
+    <div id="pieces" class="snap"></div>
+    <button class="btn wide" id="addlook"></button>
+  </div>
+</section>
+
+<!-- PICK A SILK -->
+<section id="pick" class="pad">
+  <h2>Pick a <em>Silk</em></h2>
+  <p class="sub">Swipe a card. Hit ＋ to drop a saree into your bag.</p>
+  <div class="cards snap" id="cards"></div>
+</section>
+
+<!-- RACK -->
+<section id="rack" class="pad">
+  <h2 class="mid">Every silk, <br><em>on the rail.</em></h2>
+  <div class="filters snap" id="filters"></div>
+  <div class="railwrap"><div class="rail snap" id="rail"></div></div>
+  <p class="sub mid">Swipe the rail. Tap a piece to pull it forward.</p>
+</section>
+
+<!-- DEVOTION -->
+<section class="pad devotion">
+  <h2>Draped in devotion. <br><em>Worn in light.</em></h2>
+  <div class="tall snap" id="tall"></div>
+  <div class="script"><div class="run">Ten silks. Ten muses. ✧ Every thread an offering. ✧ Woven by hand. Worn in devotion. ✧ </div></div>
+</section>
+
+<!-- DRAPE -->
+<section id="muse" class="pad">
+  <h2 class="mid">Feel the <em>drape</em></h2>
+  <div class="drapefilm"><video src="a/drape.mp4" poster="a/drape.jpg" autoplay muted loop playsinline></video></div>
+  <div class="column" id="columnA"></div>
+  <div class="column rev" id="columnB"></div>
+  <div class="mid"><a class="btn" href="#pick">Purchase the Collection ↗</a></div>
+</section>
+
+<!-- BRIDAL -->
+<section id="bridal" class="pad">
+  <span class="eyebrow mid">FOR THE DAY THAT MATTERS</span>
+  <h2 class="mid">The Bridal <em>Collection</em></h2>
+  <div class="fan snap" id="fan"></div>
+  <h3 class="mid" id="bridename"></h3>
+  <div class="mid"><button class="btn" id="bridadd">Add to bag</button></div>
+</section>
+
+<!-- STORIES -->
+<section class="pad motion">
+  <span class="eyebrow">THE MUSE REELS</span>
+  <h2>Silk, <em>in motion.</em></h2>
+  <div class="phones snap" id="phones"></div>
+</section>
+
+<!-- WEAVE -->
+<section id="weave" class="pad">
+  <span class="eyebrow mid">THE WEAVING ROOM</span>
+  <h2 class="mid">Three silks, <br><em>one weave.</em></h2>
+  <canvas id="braid"></canvas>
+  <h3 class="mid" id="weavename">Choose a silk to weave it in</h3>
+  <div class="swatches" id="swatches"></div>
+  <ol id="threads"></ol>
+  <div class="total"><span>Your weave</span><b id="sum">₹0</b></div>
+  <button class="btn gold wide" id="addweave" disabled>Pick 3 silks</button>
+</section>
+</main>
+
+<footer>
+  <h2>Woven with heritage. <br>Draped for <em>today.</em></h2>
+  <b class="big">HAVINS VASTRIKA</b>
+  <div class="cols">
+    <div><h4>SHOP</h4><a href="#rack">Silk sarees</a><a href="#rack">Lehengas</a><a href="#bridal">Bridal edit</a><a href="#rack">Blouses</a></div>
+    <div><h4>THE LOOKS</h4><a href="#look">Try the look</a><a href="#pick">Pick a silk</a><a href="#rack">The rack</a><a href="#muse">Muse reels</a></div>
+  </div>
+  <p>Concept store designed by @brandzivio · Demo only, no real orders.</p>
+  <a class="btn gold wide" href="https://wa.me/918708186610?text=WEB" target="_blank" rel="noreferrer">Aisi website chahiye? WhatsApp karein</a>
+</footer>
+
+<div class="ticker"><div class="run">✦ TRY THE LOOK Six silk looks, styled head to toe ✦ PURE ZARI Woven into every border ✦ BRIDAL Reds for the day that matters </div></div>
+<a class="wa" href="https://wa.me/918708186610?text=WEB" target="_blank" rel="noreferrer" aria-label="WhatsApp">💬</a>
+
+<div id="shade" hidden></div>
+<aside id="sheet" hidden></aside>
+<div id="story" hidden></div>
+<div id="toast"></div>
+<script src="app.js?v=3"></script>
+</body>
+</html>
