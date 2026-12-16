@@ -32,9 +32,9 @@ $("#shade").onclick = closeSheet;
 function openBag() {
   if (!bag.length) return sheet("<h3>Your bag is empty</h3><p class='sub'>Tap ＋ on any silk to add it.</p>");
   const total = bag.reduce((s, x) => s + x.price, 0);
-  const text = "WEB - Demo order:\n" + bag.map((x) => `${x.name} ${inr(x.price)}`).join("\n") + `\nTotal ${inr(total)}`;
+  const text = "Hi HAVINS VASTRIKA, I'd like to order:\n" + bag.map((x) => `${x.name} ${inr(x.price)}`).join("\n") + `\nTotal ${inr(total)}`;
   sheet("<h3>Your bag</h3>" + bag.map((x, i) => `<div class="line"><span>${x.name}</span><span>${inr(x.price)} <button data-del="${i}">✕</button></span></div>`).join("") +
-    `<div class="line"><b>Total</b><b>${inr(total)}</b></div><a class="btn" target="_blank" rel="noreferrer" href="https://wa.me/918708186610?text=${encodeURIComponent(text)}">Order on WhatsApp</a>`);
+    `<div class="line"><b>Total</b><b>${inr(total)}</b></div><a class="btn" target="_blank" rel="noreferrer" href="https://wa.me/919317142434?text=${encodeURIComponent(text)}">Order on WhatsApp</a>`);
   $$("[data-del]").forEach((b) => (b.onclick = () => { bag.splice(+b.dataset.del, 1); $("#count").textContent = bag.length; openBag(); }));
 }
 $("[data-bag]").onclick = openBag;
@@ -109,7 +109,7 @@ const tilt = () => {
   [...cards.children].forEach((c) => {
     const r = c.getBoundingClientRect();
     const q = Math.max(-1.4, Math.min(1.4, (r.left + r.width / 2 - mid) / cards.clientWidth));
-    c.style.transform = `translateY(${q * q * 36}px) rotate(${q * 9}deg)`;
+    c.style.translate = `0 ${q * q * 18}px`;
   });
 };
 onScroll(cards, tilt);
@@ -166,7 +166,7 @@ const spread = () => {
   [...fan.children].forEach((c) => {
     const d = (c.offsetLeft - fan.scrollLeft + c.offsetWidth / 2 + fan.getBoundingClientRect().left - fan.offsetLeft - mid) / c.offsetWidth;
     const q = Math.max(-2, Math.min(2, d));
-    c.style.transform = `translateY(${Math.abs(q) * 14}px) rotate(${q * 9}deg) scale(${1 - Math.min(1, Math.abs(q)) * 0.14})`;
+    c.style.transform = `translateY(${Math.abs(q) * 10}px) rotate(${q * 5}deg) scale(${1 - Math.min(1, Math.abs(q)) * 0.12})`;
   });
   bride = centred(fan);
   $("#bridename").textContent = BRIDE[bride][1];
@@ -186,7 +186,7 @@ function showStory(i) {
   at = i;
   story.hidden = false;
   document.body.style.overflow = "hidden";
-  story.innerHTML = `<img src="${img(PHOTOS[i])}" alt=""><div class="veil"></div><div class="bars">${PHOTOS.map((_, j) => `<i class="${j < i ? "done" : j === i ? "now" : ""}"></i>`).join("")}</div><div class="who">❁ havins vastrika</div><button class="x">✕</button><button class="tap" style="left:0" aria-label="Previous"></button><button class="tap" style="right:0" aria-label="Next"></button><div class="info"><div><h3>${SILKS[i]}</h3><b>${inr(silkPrice(i))}</b></div><button class="btn">Add to bag</button></div>`;
+  story.innerHTML = `<img class="back" src="${img(PHOTOS[i])}" alt=""><img class="main" src="${img(PHOTOS[i])}" alt="${SILKS[i]}"><div class="veil"></div><div class="bars">${PHOTOS.map((_, j) => `<i class="${j < i ? "done" : j === i ? "now" : ""}"></i>`).join("")}</div><div class="who">❁ havins vastrika</div><button class="x">✕</button><button class="tap" style="left:0" aria-label="Previous"></button><button class="tap" style="right:0" aria-label="Next"></button><div class="info"><div><h3>${SILKS[i]}</h3><b>${inr(silkPrice(i))}</b></div><button class="btn">Add to bag</button></div>`;
   const [prev, next] = $$(".tap", story);
   prev.onclick = () => showStory(at - 1);
   next.onclick = () => showStory(at + 1);

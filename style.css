@@ -285,12 +285,147 @@ footer>p{font-size:12px;opacity:.75;margin-top:22px}
   #sheet{max-width:480px;bottom:24px;border-radius:28px}
 }
 
-/* HAVINS VASTRIKA: longer wordmark sizing */
-.cbrand b{font-size:clamp(26px,8.5vw,60px);letter-spacing:.12em}
-.logo b{font-size:clamp(15px,4.6vw,22px);letter-spacing:2px;white-space:nowrap}
-.big{font-size:clamp(34px,11vw,96px);letter-spacing:3px;line-height:1.05}
+/* ═══════════ HAVINS VASTRIKA: brand polish ═══════════ */
+:root{--gold2:#ffd77a;--cream:#fff8ec;--bg:#fffaf3}
+body{background:var(--bg)}
+::selection{background:var(--gold);color:#3b0a1d}
+
+/* wordmark sizes: the name is long, so keep it on one line */
+.cbrand b{font-size:clamp(28px,9vw,60px);letter-spacing:.1em;white-space:nowrap}
+.cbrand small{display:block;margin-top:10px;font-size:11px;color:var(--gold2)}
+.logo b{font-size:clamp(15px,4.4vw,21px);letter-spacing:1.5px;white-space:nowrap}
+.logo small{color:var(--gold2);margin-top:3px}
+
+/* header: glass + gold hairline */
+.pill{background:linear-gradient(100deg,rgba(94,8,40,.92),rgba(130,14,58,.9));backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,215,122,.28)}
+.store{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#3b0a1d}
+
+/* buttons */
+.btn{letter-spacing:.2px;transition:transform .15s,box-shadow .25s,filter .25s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,#e39a0c);box-shadow:0 10px 26px rgba(228,150,10,.35)}
+.btn.ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.45);box-shadow:none;backdrop-filter:blur(6px)}
+.btn.wa-btn{background:#1faa53;box-shadow:0 10px 26px rgba(20,140,70,.35)}
+
+/* hero */
+.tag{background:rgba(255,215,122,.14);border:1px solid rgba(255,215,122,.4);color:var(--gold2)}
+.hero h1{text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.row{flex-wrap:wrap}
+
+/* section headings: ornament under eyebrows */
+.eyebrow{color:#a8885a}
+.eyebrow:after{content:"  ✦";color:var(--gold)}
+
+/* promise strip */
+.promise{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#ecdcc4;border-block:1px solid #ecdcc4;margin-top:18px}
+.promise div{background:var(--cream);padding:18px 14px;display:grid;gap:3px;text-align:center}
+.promise i{font-style:normal;color:var(--gold);font-size:20px}
+.promise b{font:400 19px/1.15 var(--serif);color:var(--maroon)}
+.promise span{font-size:11.5px;color:var(--soft)}
+
+/* cards & imagery: softer, richer */
+.card{box-shadow:0 22px 40px -12px rgba(70,10,40,.4)}
+.piece,.filters button{transition:transform .2s,box-shadow .2s}
+.piece:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(60,10,40,.15)}
+.tall figure,.drapefilm,.bride{box-shadow:0 24px 50px -16px rgba(70,10,40,.45)}
+
+/* concierge CTA */
+.concierge{padding:26px 16px 50px}
+.cin{background:radial-gradient(circle at 85% 0,rgba(244,181,30,.35),transparent 45%),linear-gradient(150deg,#2c0613,#70102f 60%,#8d0f3c);color:#fff;border-radius:30px;padding:36px 24px;position:relative;overflow:hidden;border:1px solid rgba(255,215,122,.3)}
+.cin:before{content:"❁";position:absolute;right:-10px;bottom:-40px;font-size:200px;color:rgba(255,215,122,.08);line-height:1}
+.cin .eyebrow{color:var(--gold2)}
+.cin h2{font-size:clamp(30px,8.5vw,44px)}
+.cin h2 em{background:none;color:var(--gold2);font:400 1.08em var(--serif);letter-spacing:0}
+.cin p{opacity:.88;line-height:1.6;margin-top:14px;font-size:15px;max-width:560px}
+.cin .row .btn{flex:1 1 auto}
+
+/* footer */
+footer{background:radial-gradient(circle at 100% 0,rgba(244,181,30,.18),transparent 40%),linear-gradient(160deg,#7d0c37,#3a0519);padding:52px 0 100px}
+.fbrand{padding:0 20px}
+footer .big,.big{font:400 clamp(32px,10vw,46px)/1 var(--serif);letter-spacing:.08em;white-space:nowrap;margin:0;padding:0;color:var(--cream)}
+.fbrand small{display:block;font-size:10px;letter-spacing:3.5px;color:var(--gold2);margin:10px 0 26px;font-weight:700}
+footer h2{font-size:28px;letter-spacing:-.8px;padding:0}
+footer h2 em{font-family:var(--serif);font-weight:400;letter-spacing:0}
+.fbrand .btn{margin-top:22px}
+.cols{grid-template-columns:1fr 1fr;gap:26px 10px;margin-top:38px;padding:28px 20px 0;border-top:1px solid rgba(255,215,122,.2)}
+.cols a{transition:color .2s}.cols a:hover{color:var(--gold2)}
+.legal{display:flex;padding:18px 0 0!important;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:34px 20px 0;border-top:1px solid rgba(255,255,255,.12);font-size:12px;opacity:.75}
+.legal a{color:var(--gold2);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* floating WhatsApp */
+.wa{width:auto;height:52px;padding:0 16px;gap:8px;display:flex;align-items:center;color:#fff;font-weight:700;font-size:14px;border-radius:30px;background:#1faa53;animation:waPop .6s 2.6s both}
+.wa svg{width:26px;height:26px}
+.wa span{display:none}
+.wa:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(31,170,83,.55);animation:waRing 2.4s 3.2s infinite}
+@keyframes waPop{from{transform:scale(0);opacity:0}}
+@keyframes waRing{70%,100%{box-shadow:0 0 0 16px rgba(31,170,83,0)}}
+
 @media (min-width:900px){
-  .cbrand b{font-size:clamp(60px,7vw,110px);letter-spacing:.14em}
-  .logo b{font-size:26px}
-  .big{font-size:clamp(80px,8vw,140px)}
+  .cbrand b{font-size:clamp(60px,7vw,104px);letter-spacing:.14em}
+  .logo b{font-size:24px}
+  #chips a{font-weight:600}
+
+  .promise{grid-template-columns:repeat(4,1fr);margin:26px 0 0;padding:0 var(--gutter);background:var(--cream);gap:0}
+  .promise div{padding:30px 18px;border-right:1px solid #ecdcc4}.promise div:last-child{border:0}
+  .promise b{font-size:24px}.promise span{font-size:13px}
+
+  .concierge{padding:40px var(--gutter) 90px}
+  .cin{padding:64px 70px;border-radius:40px}
+  .cin h2{font-size:56px}
+  .cin p{font-size:18px}
+  .cin .row .btn{flex:none}
+
+  footer{display:grid;grid-template-columns:1.1fr 1fr;column-gap:80px;align-items:start;padding:90px var(--gutter) 100px}
+  .fbrand{padding:0}
+  footer .big,.big{font-size:clamp(44px,4.4vw,64px);justify-self:start}
+  footer h2{font-size:40px}
+  .cols{grid-template-columns:repeat(3,1fr);margin:0;padding:0;border:0}
+  .legal{grid-column:1/-1;margin:60px 0 0}
+
+  .wa{right:28px;bottom:56px;padding:0 22px 0 16px}
+  .wa span{display:inline}
+  .wa:hover{filter:brightness(1.08)}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+
+/* ═══════════ professional pass: calmer type, faces always in frame ═══════════ */
+/* editorial headings: serif display instead of heavy sans */
+h2{font-family:var(--serif);font-weight:400;letter-spacing:-.5px;line-height:1.02;color:#2a0e1b}
+h2 em,h1 em{font-style:italic;background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--maroon)}
+.hero h1{font-family:var(--serif);font-weight:400;letter-spacing:-1px;line-height:.95}
+.sub{font-size:15px}
+.eyebrow{letter-spacing:5px;font-size:10.5px}
+.btn{border-radius:999px;font-weight:600}
+
+/* faces: every cropped photo anchors to the upper body, never the middle */
+.arch img,.tall img,.phones img,.bride img,.column img{object-position:50% 18%}
+.arch{aspect-ratio:3/4.4}
+
+/* pick a silk: title sits above the model, never across her face */
+.card{transform:none!important}
+.card h3{font:400 30px/1 var(--serif);letter-spacing:.5px;transform:none;padding:22px 16px 0;text-shadow:0 2px 12px rgba(0,0,0,.18)}
+.card>img{top:92px;bottom:auto;height:calc(100% - 160px);filter:drop-shadow(0 10px 18px rgba(0,0,0,.25))}
+.card span{font-size:17px}
+
+/* reels: straight frames, cleaner */
+.phones button{rotate:none!important;border:0;border-radius:22px;box-shadow:0 18px 36px -14px rgba(40,5,20,.5)}
+.phones button:after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgba(15,0,8,.75))}
+.phones span{z-index:1;font:400 20px var(--serif);bottom:16px}
+.phones i{width:46px;height:46px;font-size:14px;background:rgba(255,255,255,.88)}
+
+/* story viewer: whole photo visible (nobody cut off), blurred fill behind */
+#story .back{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(28px) brightness(.55);transform:scale(1.15)}
+#story>img.main{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:none}
+
+/* try the look: the model fills the stage head to toe */
+.model img{object-fit:contain;object-position:bottom}
+
+/* bridal: arch frame keeps the face under the curve */
+.bride{border-radius:160px 160px 18px 18px}
+
+@media (min-width:900px){
+  h2{font-size:68px;letter-spacing:-1px}
+  .hero h1{font-size:104px}
+  .card h3{font-size:34px}
+  .card>img{top:100px}
 }
